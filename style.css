@@ -1,0 +1,3651 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    background: #030204;
+    font-family: Georgia, "Times New Roman", serif;
+    color: white;
+}
+
+.scene {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 75%,
+            rgba(105, 25, 60, 0.18),
+            transparent 35%
+        ),
+        linear-gradient(
+            to bottom,
+            #020106 0%,
+            #09050d 60%,
+            #120711 100%
+        );
+}
+
+/* ---------------- ESTRELLAS ---------------- */
+
+.stars {
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        radial-gradient(circle, rgba(255,255,255,.8) 1px, transparent 1px),
+        radial-gradient(circle, rgba(255,190,220,.5) 1px, transparent 1px);
+
+    background-size: 90px 90px, 150px 150px;
+    background-position: 10px 20px, 50px 80px;
+
+    opacity: .35;
+}
+
+/* ---------------- TEXTO ---------------- */
+
+.intro {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    z-index: 10;
+
+    animation: appear 3s ease forwards;
+}
+
+.small-text {
+    font-size: 12px;
+    letter-spacing: 7px;
+    opacity: 0;
+
+    animation: fadeUp 2s ease forwards;
+    animation-delay: 1.5s;
+}
+
+h1 {
+    margin-top: 15px;
+
+    font-size: clamp(70px, 13vw, 160px);
+    font-weight: 300;
+    letter-spacing: 25px;
+
+    color: #fff;
+
+    text-shadow:
+        0 0 10px rgba(255, 170, 210, .5),
+        0 0 40px rgba(180, 50, 100, .3);
+
+    opacity: 0;
+
+    animation: titleAppear 3s ease forwards;
+    animation-delay: 2s;
+}
+
+.line {
+    width: 0;
+    height: 1px;
+
+    background: rgba(255,255,255,.6);
+
+    animation: lineGrow 2s ease forwards;
+    animation-delay: 3s;
+}
+
+.message {
+    margin-top: 25px;
+
+    font-size: 18px;
+    line-height: 1.8;
+    letter-spacing: 2px;
+
+    color: rgba(255,255,255,.8);
+
+    opacity: 0;
+
+    animation: fadeUp 2s ease forwards;
+    animation-delay: 3.5s;
+}
+
+/* ---------------- BOTÓN ---------------- */
+
+button {
+    margin-top: 45px;
+
+    padding: 15px 30px;
+
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 40px;
+
+    background: rgba(255,255,255,.03);
+    color: white;
+
+    font-family: inherit;
+    font-size: 13px;
+    letter-spacing: 4px;
+
+    cursor: pointer;
+
+    backdrop-filter: blur(10px);
+
+    opacity: 0;
+
+    animation: fadeUp 2s ease forwards;
+    animation-delay: 4.5s;
+
+    transition:
+        transform .4s ease,
+        background .4s ease,
+        box-shadow .4s ease;
+}
+
+button:hover {
+    transform: scale(1.08);
+
+    background: rgba(160, 30, 80, .2);
+
+    box-shadow:
+        0 0 25px rgba(180, 40, 100, .35);
+}
+
+.rose {
+    margin-left: 10px;
+}
+
+/* ---------------- JARDÍN ---------------- */
+
+.garden {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 35%;
+
+    z-index: 3;
+}
+
+.flower {
+    position: absolute;
+    bottom: -20px;
+
+    width: 100px;
+    height: 250px;
+}
+
+.flower1 {
+    left: 20%;
+}
+
+.flower2 {
+    left: 47%;
+    transform: scale(1.25);
+}
+
+.flower3 {
+    left: 73%;
+    transform: scale(.8);
+}
+
+/* TALLO */
+
+.stem {
+    position: absolute;
+
+    bottom: 0;
+    left: 50%;
+
+    width: 3px;
+    height: 0;
+
+    background: linear-gradient(
+        to top,
+        #18351f,
+        #39734a
+    );
+
+    transform-origin: bottom;
+
+    animation: growStem 3s ease forwards;
+}
+
+.flower1 .stem {
+    animation-delay: .4s;
+}
+
+.flower2 .stem {
+    animation-delay: 1s;
+}
+
+.flower3 .stem {
+    animation-delay: .7s;
+}
+
+/* FLOR */
+
+.petals-flower {
+    position: absolute;
+
+    left: 50%;
+    bottom: 235px;
+
+    width: 35px;
+    height: 35px;
+
+    transform: translateX(-50%) scale(0);
+
+    animation: flowerBloom 2s cubic-bezier(.2,1.4,.5,1) forwards;
+}
+
+.flower1 .petals-flower {
+    animation-delay: 2.8s;
+}
+
+.flower2 .petals-flower {
+    animation-delay: 3.2s;
+}
+
+.flower3 .petals-flower {
+    animation-delay: 3s;
+}
+
+.petals-flower span {
+    position: absolute;
+
+    width: 28px;
+    height: 40px;
+
+    left: 4px;
+    top: -3px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle at 50% 80%,
+        #ffb1cf,
+        #9d2755 70%
+    );
+
+    transform-origin: 50% 90%;
+
+    box-shadow:
+        0 0 15px rgba(220,70,130,.4);
+}
+
+.petals-flower span:nth-child(1) {
+    transform: rotate(0deg);
+}
+
+.petals-flower span:nth-child(2) {
+    transform: rotate(72deg);
+}
+
+.petals-flower span:nth-child(3) {
+    transform: rotate(144deg);
+}
+
+.petals-flower span:nth-child(4) {
+    transform: rotate(216deg);
+}
+
+.petals-flower span:nth-child(5) {
+    transform: rotate(288deg);
+}
+
+/* ---------------- ANIMACIONES ---------------- */
+
+@keyframes growStem {
+    from {
+        height: 0;
+    }
+
+    to {
+        height: 240px;
+    }
+}
+
+@keyframes flowerBloom {
+    from {
+        transform: translateX(-50%) scale(0);
+    }
+
+    to {
+        transform: translateX(-50%) scale(1);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes titleAppear {
+    from {
+        opacity: 0;
+        letter-spacing: 50px;
+        filter: blur(10px);
+    }
+
+    to {
+        opacity: 1;
+        letter-spacing: 25px;
+        filter: blur(0);
+    }
+}
+
+@keyframes lineGrow {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 180px;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+/* ========================================
+   🌹 TRANSICIÓN ROMÁNTICA
+======================================== */
+
+.romantic-wind {
+    animation: romanticWind 3s ease-in-out infinite;
+}
+
+@keyframes romanticWind {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.025);
+    }
+}
+
+
+/* ========================================
+   🌸 PÉTALOS
+======================================== */
+
+.petal {
+
+    position: absolute;
+
+    top: -50px;
+
+    width: var(--size);
+    height: calc(var(--size) * 1.35);
+
+    border-radius: 80% 20% 80% 20%;
+
+    background:
+        radial-gradient(
+            circle at 30% 25%,
+            #ffdce9,
+            #e995b5 45%,
+            #9b3158 100%
+        );
+
+    opacity: .8;
+
+    filter: blur(.2px);
+
+    box-shadow:
+        0 0 8px rgba(255, 150, 190, .2);
+
+    animation:
+        beautifulFall
+        var(--duration)
+        cubic-bezier(.25,.4,.35,1)
+        forwards;
+
+    pointer-events: none;
+}
+
+
+@keyframes beautifulFall {
+
+    0% {
+
+        transform:
+            translate3d(0, -60px, 0)
+            rotate(var(--rotation))
+            scale(.7);
+
+        opacity: 0;
+
+    }
+
+    12% {
+        opacity: .85;
+    }
+
+    30% {
+
+        transform:
+            translate3d(60px, 25vh, 0)
+            rotate(120deg)
+            scale(1);
+
+    }
+
+    50% {
+
+        transform:
+            translate3d(-70px, 50vh, 0)
+            rotate(260deg)
+            scale(.9);
+
+    }
+
+    75% {
+
+        transform:
+            translate3d(80px, 75vh, 0)
+            rotate(420deg)
+            scale(1.05);
+
+    }
+
+    100% {
+
+        transform:
+            translate3d(var(--drift), 115vh, 0)
+            rotate(var(--endRotation))
+            scale(.8);
+
+        opacity: 0;
+
+    }
+
+}
+
+
+/* ========================================
+   ✨ DESTELLOS
+======================================== */
+
+.sparkle {
+
+    position: absolute;
+
+    width: 4px;
+    height: 4px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    box-shadow:
+        0 0 8px white,
+        0 0 18px rgba(255, 180, 210, .8);
+
+    animation:
+        sparkleAppear
+        1.8s
+        ease-in-out
+        forwards;
+
+}
+
+
+@keyframes sparkleAppear {
+
+    0% {
+
+        opacity: 0;
+        transform: scale(0);
+
+    }
+
+    35% {
+
+        opacity: 1;
+        transform: scale(1.4);
+
+    }
+
+    100% {
+
+        opacity: 0;
+        transform: scale(0);
+
+    }
+
+}
+
+
+/* ========================================
+   ✨ DESTELLO DE TRANSICIÓN
+======================================== */
+
+.romantic-flash {
+
+    position: fixed;
+
+    inset: 0;
+
+    background: white;
+
+    z-index: 999;
+
+    pointer-events: none;
+
+    animation: romanticFlash 1.2s ease forwards;
+
+}
+
+
+@keyframes romanticFlash {
+
+    0% {
+        opacity: 0;
+    }
+
+    35% {
+        opacity: .8;
+    }
+
+    100% {
+        opacity: 0;
+    }
+
+}
+
+
+/* ========================================
+   📖 PRIMER CAPÍTULO
+======================================== */
+
+.first-chapter {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 1000;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #30101f 0%,
+            #0c0509 55%,
+            #020102 100%
+        );
+
+    opacity: 0;
+
+    transition: opacity 2s ease;
+
+}
+
+
+.first-chapter.visible {
+    opacity: 1;
+}
+
+
+.chapter-content {
+
+    transform:
+        translateY(30px)
+        scale(.97);
+
+    opacity: 0;
+
+    transition:
+        opacity 2s ease,
+        transform 2s ease;
+
+}
+
+
+.first-chapter.visible .chapter-content {
+
+    opacity: 1;
+
+    transform:
+        translateY(0)
+        scale(1);
+
+}
+
+
+.chapter-small {
+
+    font-size: 11px;
+
+    letter-spacing: 8px;
+
+    opacity: .55;
+
+}
+
+
+.chapter-line {
+
+    width: 100px;
+    height: 1px;
+
+    background: rgba(255,255,255,.5);
+
+    margin: 25px auto;
+
+}
+
+
+.chapter-content h2 {
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size:
+        clamp(42px, 7vw, 82px);
+
+    font-weight: normal;
+
+    line-height: 1.15;
+
+    letter-spacing: 2px;
+
+    margin: 0;
+
+}
+
+
+.chapter-content p {
+
+    margin-top: 35px;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 17px;
+
+    font-style: italic;
+
+    opacity: .65;
+
+}
+
+
+.chapter-heart {
+
+    display: block;
+
+    margin-top: 30px;
+
+    font-size: 25px;
+
+    animation:
+        heartPulse
+        2s
+        ease-in-out
+        infinite;
+
+}
+
+
+@keyframes heartPulse {
+
+    0%, 100% {
+        transform: scale(1);
+        opacity: .5;
+    }
+
+    50% {
+        transform: scale(1.25);
+        opacity: 1;
+    }
+
+}
+/* ========================================
+   📖 ESCENA DEL CAPÍTULO
+======================================== */
+
+.first-chapter {
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #351421 0%,
+            #12070c 45%,
+            #030203 100%
+        );
+
+    opacity: 0;
+
+    transition:
+        opacity 2s ease;
+
+}
+
+
+.first-chapter.visible {
+    opacity: 1;
+}
+
+
+/* ========================================
+   CONTENIDO
+======================================== */
+
+.chapter-content {
+
+    position: relative;
+
+    width: min(90%, 700px);
+
+    transform:
+        translateY(30px)
+        scale(.96);
+
+    opacity: 0;
+
+    transition:
+        opacity 2s ease,
+        transform 2s ease;
+
+}
+
+
+.first-chapter.visible .chapter-content {
+
+    opacity: 1;
+
+    transform:
+        translateY(0)
+        scale(1);
+
+}
+
+
+/* ========================================
+   PARA ELI
+======================================== */
+
+.chapter-small {
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 11px;
+
+    letter-spacing: 7px;
+
+    color: rgba(255,255,255,.55);
+
+    opacity: 0;
+
+    animation:
+        smallAppear
+        1.5s
+        ease
+        forwards;
+
+    animation-delay: .4s;
+
+}
+
+
+@keyframes smallAppear {
+
+    from {
+        opacity: 0;
+        letter-spacing: 15px;
+    }
+
+    to {
+        opacity: .55;
+        letter-spacing: 7px;
+    }
+
+}
+
+
+/* ========================================
+   LÍNEA
+======================================== */
+
+.chapter-line {
+
+    width: 0;
+    height: 1px;
+
+    margin: 25px auto;
+
+    background:
+        linear-gradient(
+            to right,
+            transparent,
+            rgba(255,255,255,.6),
+            transparent
+        );
+
+    animation:
+        lineAppear
+        1.5s
+        ease
+        forwards;
+
+    animation-delay: 1s;
+
+}
+
+
+@keyframes lineAppear {
+
+    to {
+        width: 120px;
+    }
+
+}
+
+
+/* ========================================
+   TÍTULO
+======================================== */
+
+.animated-title {
+
+    margin: 0;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-weight: normal;
+
+    font-size:
+        clamp(40px, 7vw, 80px);
+
+    line-height: 1.12;
+
+}
+
+
+.animated-title span {
+
+    display: block;
+
+    opacity: 0;
+
+    filter: blur(8px);
+
+}
+
+
+.animated-title span:nth-child(1) {
+
+    transform:
+        translateX(-80px)
+        translateY(15px);
+
+    animation:
+        titleWord1
+        1.2s
+        cubic-bezier(.2,.8,.2,1)
+        forwards;
+
+    animation-delay: 1.4s;
+
+}
+
+
+.animated-title span:nth-child(2) {
+
+    transform:
+        translateX(80px)
+        translateY(15px);
+
+    animation:
+        titleWord2
+        1.2s
+        cubic-bezier(.2,.8,.2,1)
+        forwards;
+
+    animation-delay: 1.7s;
+
+}
+
+
+.animated-title span:nth-child(3) {
+
+    transform:
+        translateY(30px)
+        scale(.8);
+
+    animation:
+        titleWord3
+        1.4s
+        cubic-bezier(.2,.9,.2,1)
+        forwards;
+
+    animation-delay: 2s;
+
+}
+
+
+@keyframes titleWord1 {
+
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateX(0) translateY(0);
+    }
+
+}
+
+
+@keyframes titleWord2 {
+
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateX(0) translateY(0);
+    }
+
+}
+
+
+@keyframes titleWord3 {
+
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+
+/* ========================================
+   SUBTÍTULO
+======================================== */
+
+.chapter-subtitle {
+
+    margin-top: 30px;
+
+    font-family: Georgia, serif;
+
+    font-size: 17px;
+
+    font-style: italic;
+
+    color: rgba(255,255,255,.6);
+
+    opacity: 0;
+
+    animation:
+        subtitleAppear
+        2s
+        ease
+        forwards;
+
+    animation-delay: 3s;
+
+}
+
+
+@keyframes subtitleAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: .6;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* ========================================
+   ❤️ CORAZÓN
+======================================== */
+
+.heart-button {
+
+    position: relative;
+
+    display: block;
+
+    margin: 35px auto 0;
+
+    width: 75px;
+    height: 75px;
+
+    border: none;
+
+    background: transparent;
+
+    color: #f1a6bd;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 55px;
+
+    line-height: 75px;
+
+    cursor: pointer;
+
+    opacity: 0;
+
+    animation:
+        heartAppear
+        1.5s
+        ease
+        forwards;
+
+    animation-delay: 4s;
+
+    transition:
+        transform .5s ease,
+        color .5s ease;
+
+}
+
+
+.heart-button:hover {
+
+    transform: scale(1.15);
+
+    color: #ffd5e2;
+
+}
+
+
+.heart-button::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 5px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,120,160,.15),
+            transparent 70%
+        );
+
+    animation:
+        heartGlow
+        2s
+        ease-in-out
+        infinite;
+
+}
+
+
+@keyframes heartAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+
+@keyframes heartGlow {
+
+    0%, 100% {
+        transform: scale(.8);
+        opacity: .3;
+    }
+
+    50% {
+        transform: scale(1.4);
+        opacity: .8;
+    }
+
+}
+
+
+/* ========================================
+   ❤️ CORAZÓN AL ABRIR
+======================================== */
+
+.heart-button.opened {
+
+    animation:
+        heartOpen
+        .8s
+        cubic-bezier(.2,1.5,.4,1)
+        forwards;
+
+}
+
+
+@keyframes heartOpen {
+
+    0% {
+        transform: scale(1);
+    }
+
+    40% {
+        transform: scale(1.45);
+    }
+
+    70% {
+        transform: scale(.85);
+    }
+
+    100% {
+        transform: scale(1);
+        color: #ffb4ca;
+    }
+
+}
+
+
+/* ========================================
+   🌸 PÉTALOS DEL CORAZÓN
+======================================== */
+
+.heart-petal {
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 9px;
+    height: 14px;
+
+    border-radius:
+        80% 20% 80% 20%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffd1df,
+            #b83c68
+        );
+
+    pointer-events: none;
+
+    animation:
+        heartPetal
+        1.4s
+        ease-out
+        forwards;
+
+}
+
+
+@keyframes heartPetal {
+
+    0% {
+
+        opacity: 1;
+
+        transform:
+            translate(-50%, -50%)
+            rotate(var(--angle))
+            translateX(0)
+            scale(.5);
+
+    }
+
+    100% {
+
+        opacity: 0;
+
+        transform:
+            translate(-50%, -50%)
+            rotate(var(--angle))
+            translateX(var(--distance))
+            scale(1);
+
+    }
+
+}
+
+
+/* ========================================
+   💌 MENSAJE OCULTO
+======================================== */
+
+.hidden-message {
+
+    margin-top: 25px;
+
+    opacity: 0;
+
+    transform:
+        translateY(25px)
+        scale(.95);
+
+    filter: blur(8px);
+
+    pointer-events: none;
+
+    transition:
+        opacity 1.5s ease,
+        transform 1.5s ease,
+        filter 1.5s ease;
+
+}
+
+
+.hidden-message.revealed {
+
+    opacity: 1;
+
+    transform:
+        translateY(0)
+        scale(1);
+
+    filter: blur(0);
+
+    pointer-events: auto;
+
+}
+
+
+.message-line {
+
+    width: 60px;
+    height: 1px;
+
+    margin: 0 auto 25px;
+
+    background:
+        rgba(255,255,255,.35);
+
+}
+
+
+.hidden-message p {
+
+    font-family: Georgia, serif;
+
+    font-size: 17px;
+
+    font-style: italic;
+
+    color: rgba(255,255,255,.6);
+
+}
+
+
+.hidden-message h3 {
+
+    margin-top: 12px;
+
+    font-family: Georgia, serif;
+
+    font-weight: normal;
+
+    font-size: clamp(25px, 5vw, 40px);
+
+    color: #f5c2d2;
+
+}
+
+
+.little-rose {
+
+    display: block;
+
+    margin-top: 20px;
+
+    font-size: 20px;
+
+}
+
+
+/* ========================================
+   ➜ CONTINUAR
+======================================== */
+
+.continue-button {
+
+    margin-top: 25px;
+
+    padding: 10px 25px;
+
+    border: 1px solid rgba(255,255,255,.25);
+
+    border-radius: 30px;
+
+    background: transparent;
+
+    color: rgba(255,255,255,.7);
+
+    font-family: Georgia, serif;
+
+    font-size: 11px;
+
+    letter-spacing: 4px;
+
+    cursor: pointer;
+
+    opacity: 0;
+
+    animation:
+        continueAppear
+        1s
+        ease
+        forwards;
+
+    animation-delay: .8s;
+
+}
+
+
+.hidden-message.revealed .continue-button {
+
+    animation-delay: .7s;
+
+}
+
+
+@keyframes continueAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+/* ========================================
+   🌙 INTRO DE RECUERDOS
+======================================== */
+
+.memory-intro {
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 1500;
+
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            circle at 50% 45%,
+            #241329,
+            #09050d 60%,
+            #020203
+        );
+
+    opacity: 0;
+
+    transition:
+        opacity 1.2s ease;
+
+}
+
+
+.memory-intro.visible {
+    opacity: 1;
+}
+
+
+.memory-intro.closing {
+    opacity: 0;
+}
+
+
+.night-stars {
+
+    position: absolute;
+    inset: 0;
+
+    opacity: .6;
+
+    background-image:
+        radial-gradient(
+            circle,
+            rgba(255,255,255,.8) 1px,
+            transparent 1px
+        );
+
+    background-size:
+        90px 90px;
+
+    animation:
+        starsMove
+        15s
+        linear
+        infinite;
+
+}
+
+
+@keyframes starsMove {
+
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(90px);
+    }
+
+}
+
+
+.memory-intro-content {
+
+    position: relative;
+
+    text-align: center;
+
+    max-width: 650px;
+
+    padding: 30px;
+
+}
+
+
+.moon {
+
+    font-size: 75px;
+
+    color: #f4dce6;
+
+    margin-bottom: 25px;
+
+    opacity: 0;
+
+    animation:
+        moonAppear
+        2s
+        ease
+        forwards;
+
+}
+
+
+@keyframes moonAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(-20px) scale(.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+
+.memory-small {
+
+    font-size: 10px;
+
+    letter-spacing: 7px;
+
+    color: rgba(255,255,255,.45);
+
+}
+
+
+.memory-intro h2 {
+
+    margin-top: 20px;
+
+    font-family: Georgia, serif;
+
+    font-size:
+        clamp(42px, 7vw, 75px);
+
+    font-weight: normal;
+
+    line-height: 1.1;
+
+}
+
+
+.memory-description {
+
+    margin-top: 30px;
+
+    font-family: Georgia, serif;
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+    font-style: italic;
+
+    color: rgba(255,255,255,.55);
+
+}
+
+
+.open-memories {
+
+    margin-top: 40px;
+
+    padding: 15px 30px;
+
+    border: 1px solid rgba(255,255,255,.25);
+
+    border-radius: 40px;
+
+    background: rgba(255,255,255,.03);
+
+    color: white;
+
+    font-family: Georgia, serif;
+
+    font-size: 11px;
+
+    letter-spacing: 3px;
+
+    cursor: pointer;
+
+    transition:
+        transform .4s ease,
+        background .4s ease;
+
+}
+
+
+.open-memories:hover {
+
+    transform: scale(1.06);
+
+    background:
+        rgba(255,255,255,.08);
+
+}
+
+
+.open-memories span {
+
+    margin-left: 10px;
+
+    font-size: 18px;
+
+}
+
+
+/* ========================================
+   📸 ÁLBUM
+======================================== */
+
+.memories-page {
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 1400;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #26121d,
+            #090408 65%,
+            #020203
+        );
+
+    opacity: 0;
+
+    transition:
+        opacity 1.5s ease;
+
+}
+
+
+.memories-page.visible {
+    opacity: 1;
+}
+
+
+.memory-background {
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 50% 40%,
+            rgba(180,70,110,.12),
+            transparent 45%
+        );
+
+}
+
+
+.memories-header {
+
+    position: absolute;
+
+    top: 7%;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    text-align: center;
+
+    z-index: 10;
+
+    width: 90%;
+
+}
+
+
+.memories-header p {
+
+    font-size: 10px;
+
+    letter-spacing: 6px;
+
+    opacity: .45;
+
+}
+
+
+.memories-header h2 {
+
+    margin-top: 10px;
+
+    font-family: Georgia, serif;
+
+    font-weight: normal;
+
+    font-size:
+        clamp(28px, 5vw, 50px);
+
+}
+
+
+.memories-header span {
+
+    display: block;
+
+    margin-top: 10px;
+
+    font-family: Georgia, serif;
+
+    font-style: italic;
+
+    font-size: 14px;
+
+    opacity: .45;
+
+}
+
+
+/* ========================================
+   📸 FOTOS FLOTANTES
+======================================== */
+
+.photos-container {
+
+    position: absolute;
+
+    inset: 0;
+
+}
+
+
+.floating-photo {
+
+    position: absolute;
+
+    left: var(--x);
+    top: var(--y);
+
+    width:
+        clamp(120px, 14vw, 190px);
+
+    padding: 8px;
+
+    border: none;
+
+    background:
+        #f8f3f4;
+
+    box-shadow:
+        0 12px 35px rgba(0,0,0,.45);
+
+    cursor: pointer;
+
+    transform:
+        translate(-50%, -50%)
+        rotate(var(--rotation))
+        scale(.2);
+
+    opacity: 0;
+
+    animation:
+        photoAppear
+        1.2s
+        cubic-bezier(.2,.9,.2,1)
+        forwards;
+
+    animation-delay:
+        var(--delay);
+
+    transition:
+        transform .5s ease,
+        box-shadow .5s ease;
+
+}
+
+
+.floating-photo:hover {
+
+    transform:
+        translate(-50%, -50%)
+        rotate(0deg)
+        scale(1.12);
+
+    z-index: 50;
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,.6);
+
+}
+
+
+.floating-photo img {
+
+    display: block;
+
+    width: 100%;
+
+    aspect-ratio: 4 / 5;
+
+    object-fit: cover;
+
+}
+
+
+@keyframes photoAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translate(-50%, -50%)
+            rotate(0deg)
+            scale(.1);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translate(-50%, -50%)
+            rotate(var(--rotation))
+            scale(1);
+
+    }
+
+}
+
+
+.photo-number {
+
+    position: absolute;
+
+    bottom: -20px;
+    right: 5px;
+
+    font-family: Georgia, serif;
+
+    font-size: 9px;
+
+    color: rgba(255,255,255,.4);
+
+}
+
+
+/* ========================================
+   🔢 CONTADOR
+======================================== */
+
+.memory-counter {
+
+    position: absolute;
+
+    bottom: 30px;
+    left: 35px;
+
+    font-size: 11px;
+
+    letter-spacing: 3px;
+
+    opacity: .45;
+
+    z-index: 20;
+
+}
+
+
+/* ========================================
+   ❤️ CORAZÓN FINAL
+======================================== */
+
+.memory-heart-final {
+
+    position: absolute;
+
+    left: 50%;
+    bottom: 28px;
+
+    transform:
+        translateX(-50%);
+
+    font-size: 30px;
+
+    color: #e9a4b9;
+
+    cursor: pointer;
+
+    z-index: 20;
+
+    transition:
+        transform .4s ease;
+
+}
+
+
+.memory-heart-final:hover {
+
+    transform:
+        translateX(-50%)
+        scale(1.2);
+
+}
+
+
+.memory-heart-final.not-ready {
+
+    animation:
+        shake
+        .4s
+        ease;
+
+}
+
+
+@keyframes shake {
+
+    25% {
+        transform:
+            translateX(-60%)
+            rotate(-10deg);
+    }
+
+    75% {
+        transform:
+            translateX(-40%)
+            rotate(10deg);
+    }
+
+}
+
+
+/* ========================================
+   🖼️ FOTO ABIERTA
+======================================== */
+
+/* ========================================
+   📱 VISOR DE RECUERDO
+======================================== */
+
+.memory-viewer {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: 100vw;
+    height: 100vh;
+
+    z-index: 9999;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px;
+
+    box-sizing: border-box;
+
+    background:
+        rgba(3, 2, 4, .94);
+
+    backdrop-filter:
+        blur(15px);
+
+    -webkit-backdrop-filter:
+        blur(15px);
+
+    opacity: 0;
+
+    transition:
+        opacity .6s ease;
+
+    overflow-y: auto;
+
+}
+
+
+.memory-viewer.visible {
+    opacity: 1;
+}
+
+
+/* ========================================
+   ❌ CERRAR
+======================================== */
+
+.close-memory {
+
+    position: fixed;
+
+    top: 20px;
+    right: 20px;
+
+    z-index: 10001;
+
+    width: 52px;
+    height: 52px;
+
+    border: 1px solid
+        rgba(255,255,255,.3);
+
+    border-radius: 50%;
+
+    background:
+        rgba(0,0,0,.35);
+
+    color: white;
+
+    font-size: 32px;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    -webkit-tap-highlight-color:
+        transparent;
+
+}
+
+
+.close-memory:active {
+
+    transform: scale(.9);
+
+}
+
+
+/* ========================================
+   CONTENIDO
+======================================== */
+
+.memory-view {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 50px;
+
+    width: min(1000px, 90vw);
+
+    margin: auto;
+
+}
+
+
+/* ========================================
+   FOTO
+======================================== */
+
+.memory-photo {
+
+    width: min(430px, 45vw);
+
+    padding: 12px;
+
+    background: #f7f2f3;
+
+    box-shadow:
+        0 30px 80px
+        rgba(0,0,0,.6);
+
+    transform:
+        rotate(-2deg)
+        scale(.9);
+
+    transition:
+        transform 1s ease;
+
+}
+
+
+.memory-viewer.visible
+.memory-photo {
+
+    transform:
+        rotate(-2deg)
+        scale(1);
+
+}
+
+
+.memory-photo img {
+
+    display: block;
+
+    width: 100%;
+
+    max-height: 70vh;
+
+    object-fit: contain;
+
+}
+
+
+/* ========================================
+   TEXTO
+======================================== */
+
+.memory-text {
+
+    width: min(350px, 35vw);
+
+    text-align: left;
+
+}
+
+
+.memory-text p {
+
+    font-size: 10px;
+
+    letter-spacing: 4px;
+
+    opacity: .45;
+
+}
+
+
+.memory-divider {
+
+    width: 70px;
+
+    height: 1px;
+
+    margin: 20px 0;
+
+    background:
+        rgba(255,255,255,.4);
+
+}
+
+
+.memory-text h3 {
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size:
+        clamp(20px, 3vw, 30px);
+
+    line-height: 1.5;
+
+    font-weight: normal;
+
+}
+
+
+.memory-text > span {
+
+    display: block;
+
+    margin-top: 20px;
+
+    color: #e8a4b8;
+
+    font-size: 25px;
+
+}
+
+
+/* ========================================
+   BOTÓN VOLVER
+======================================== */
+
+.back-memories {
+
+    display: block;
+
+    margin-top: 25px;
+
+    padding: 11px 20px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.25);
+
+    border-radius: 25px;
+
+    background:
+        transparent;
+
+    color: rgba(255,255,255,.7);
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+}
+
+
+/* ========================================
+   📱 TELÉFONO
+======================================== */
+
+@media (max-width: 700px) {
+
+    .memory-viewer {
+
+        align-items: flex-start;
+
+        padding:
+            85px 20px 30px;
+
+    }
+
+
+    .memory-view {
+
+        width: 100%;
+
+        min-height: 100%;
+
+        flex-direction: column;
+
+        justify-content: center;
+
+        gap: 25px;
+
+    }
+
+
+    .memory-photo {
+
+        width:
+            min(75vw, 320px);
+
+        max-width: 320px;
+
+        padding: 8px;
+
+    }
+
+
+    .memory-photo img {
+
+        max-height:
+            48vh;
+
+        width: 100%;
+
+    }
+
+
+    .memory-text {
+
+        width: 90%;
+
+        text-align: center;
+
+    }
+
+
+    .memory-text p {
+
+        font-size: 9px;
+
+        letter-spacing: 3px;
+
+    }
+
+
+    .memory-divider {
+
+        margin:
+            12px auto;
+
+    }
+
+
+    .memory-text h3 {
+
+        font-size: 20px;
+
+        line-height: 1.45;
+
+        margin: 0 auto;
+
+    }
+
+
+    .memory-text > span {
+
+        margin-top: 12px;
+
+    }
+
+
+    .back-memories {
+
+        margin:
+            18px auto 0;
+
+    }
+
+
+    .close-memory {
+
+        top: 15px;
+        right: 15px;
+
+        width: 48px;
+        height: 48px;
+
+        font-size: 28px;
+
+    }
+
+}
+
+
+.memory-viewer.visible {
+    opacity: 1;
+}
+
+
+.close-memory {
+
+    position: absolute;
+
+    top: 30px;
+    right: 35px;
+
+    border: none;
+
+    background: transparent;
+
+    color: white;
+
+    font-size: 35px;
+
+    font-weight: 200;
+
+    cursor: pointer;
+
+    opacity: .6;
+
+}
+
+
+.memory-view {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 50px;
+
+    width: min(90%, 1000px);
+
+}
+
+
+.memory-photo {
+
+    width:
+        min(45vw, 430px);
+
+    padding: 12px;
+
+    background: #f7f2f3;
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.6);
+
+    transform:
+        rotate(-2deg)
+        scale(.9);
+
+    transition:
+        transform 1s ease;
+
+}
+
+
+.memory-viewer.visible
+.memory-photo {
+
+    transform:
+        rotate(-2deg)
+        scale(1);
+
+}
+
+
+.memory-photo img {
+
+    display: block;
+
+    width: 100%;
+
+    aspect-ratio: 4 / 5;
+
+    object-fit: cover;
+
+}
+
+
+.memory-text {
+
+    width: min(35vw, 350px);
+
+    text-align: left;
+
+}
+
+
+.memory-text p {
+
+    font-size: 10px;
+
+    letter-spacing: 4px;
+
+    opacity: .45;
+
+}
+
+
+.memory-divider {
+
+    width: 70px;
+
+    height: 1px;
+
+    margin: 20px 0;
+
+    background:
+        rgba(255,255,255,.4);
+
+}
+
+
+.memory-text h3 {
+
+    font-family: Georgia, serif;
+
+    font-size:
+        clamp(20px, 3vw, 30px);
+
+    line-height: 1.5;
+
+    font-weight: normal;
+
+}
+
+
+.memory-text span {
+
+    display: block;
+
+    margin-top: 25px;
+
+    font-size: 22px;
+
+    color: #e8a4b8;
+
+}
+
+
+/* ========================================
+   📱 MÓVIL
+======================================== */
+
+@media (max-width: 700px) {
+
+    .floating-photo {
+
+        width: 115px;
+
+    }
+
+    .memory-view {
+
+        flex-direction: column;
+
+        gap: 25px;
+
+    }
+
+    .memory-photo {
+
+        width: min(65vw, 330px);
+
+    }
+
+    .memory-text {
+
+        width: 80vw;
+
+        text-align: center;
+
+    }
+
+    .memory-divider {
+
+        margin: 15px auto;
+
+    }
+
+}
+/* ========================================
+   ❤️ CORAZÓN DE FOTOS
+======================================== */
+
+.memory-heart-final {
+
+    position: absolute;
+
+    left: 50%;
+    bottom: 30px;
+
+    transform:
+        translateX(-50%);
+
+    border: none;
+
+    background: transparent;
+
+    color: #e9a4b9;
+
+    cursor: pointer;
+
+    opacity: 0;
+
+    transition:
+        opacity 1s ease,
+        transform .5s ease;
+
+    z-index: 100;
+
+}
+
+
+.memory-heart-final.ready {
+
+    opacity: 1;
+
+    animation:
+        heartReady
+        2s
+        ease-in-out
+        infinite;
+
+}
+
+
+.memory-heart-final span {
+
+    display: block;
+
+    font-size: 38px;
+
+}
+
+
+.memory-heart-final small {
+
+    display: block;
+
+    margin-top: 5px;
+
+    font-family: Georgia, serif;
+
+    font-size: 9px;
+
+    letter-spacing: 3px;
+
+    opacity: .5;
+
+}
+
+
+@keyframes heartReady {
+
+    0%, 100% {
+        transform:
+            translateX(-50%)
+            scale(1);
+    }
+
+    50% {
+        transform:
+            translateX(-50%)
+            scale(1.12);
+    }
+
+}
+
+
+.memory-heart-final.hidden {
+
+    opacity: 0;
+
+    pointer-events: none;
+
+}
+
+
+/* ========================================
+   📸 FORMACIÓN
+======================================== */
+
+.memories-page.forming-heart
+.floating-photo {
+
+    transition:
+
+        left 2.5s
+        cubic-bezier(.2,.8,.2,1),
+
+        top 2.5s
+        cubic-bezier(.2,.8,.2,1),
+
+        transform 2.5s
+        cubic-bezier(.2,.8,.2,1),
+
+        box-shadow 2s ease;
+
+}
+
+
+.floating-photo.heart-photo {
+
+    left: var(--heart-x);
+
+    top: var(--heart-y);
+
+    transform:
+        translate(-50%, -50%)
+        rotate(var(--heart-rotation))
+        scale(.82);
+
+    animation:
+        heartPhotoFloat
+        3s
+        ease-in-out
+        infinite;
+
+    animation-delay:
+        var(--heart-delay);
+
+    z-index: 20;
+
+}
+
+
+/* pequeño movimiento cuando ya están juntas */
+
+@keyframes heartPhotoFloat {
+
+    0%, 100% {
+
+        margin-top: 0;
+
+    }
+
+    50% {
+
+        margin-top: -5px;
+
+    }
+
+}
+
+
+/* ========================================
+   💌 MENSAJE
+======================================== */
+
+.heart-message {
+
+    position: absolute;
+
+    left: 50%;
+    bottom: 6%;
+
+    transform:
+        translate(-50%, 30px);
+
+    width: 90%;
+
+    text-align: center;
+
+    opacity: 0;
+
+    z-index: 200;
+
+    transition:
+        opacity 1.5s ease,
+        transform 1.5s ease;
+
+}
+
+
+.heart-message.show {
+
+    opacity: 1;
+
+    transform:
+        translate(-50%, 0);
+
+}
+
+
+.heart-message p {
+
+    margin: 0;
+
+    font-size: 10px;
+
+    letter-spacing: 6px;
+
+    opacity: .5;
+
+}
+
+
+.heart-message h2 {
+
+    margin:
+        10px
+        auto
+        20px;
+
+    max-width: 500px;
+
+    font-family: Georgia, serif;
+
+    font-size:
+        clamp(20px, 4vw, 32px);
+
+    font-weight: normal;
+
+    line-height: 1.4;
+
+}
+
+
+.letter-next {
+
+    padding:
+        11px
+        28px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.25);
+
+    border-radius: 30px;
+
+    background:
+        rgba(255,255,255,.04);
+
+    color: white;
+
+    font-family: Georgia, serif;
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+
+    cursor: pointer;
+
+    transition:
+        transform .4s ease,
+        background .4s ease;
+
+}
+
+
+.letter-next:hover {
+
+    transform: scale(1.08);
+
+    background:
+        rgba(255,255,255,.1);
+
+}
+
+
+.letter-next span {
+
+    margin-left: 8px;
+
+}
+/* ==========================================
+   ✉️ CARTA
+========================================== */
+
+.letter-page {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 3000;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #29121e,
+            #080408 70%
+        );
+
+    opacity: 0;
+
+    transition:
+        opacity 1.5s ease;
+
+}
+
+
+.letter-page.visible {
+
+    opacity: 1;
+
+}
+
+
+/* ==========================================
+   ✨ ESTRELLAS
+========================================== */
+
+.letter-stars {
+
+    position: absolute;
+
+    inset: 0;
+
+    opacity: .25;
+
+    background-image:
+        radial-gradient(
+            circle,
+            white 1px,
+            transparent 1px
+        );
+
+    background-size:
+        90px 90px;
+
+    animation:
+        starsLetter
+        20s
+        linear
+        infinite;
+
+}
+
+
+@keyframes starsLetter {
+
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(90px);
+    }
+
+}
+
+
+/* ==========================================
+   INTRO
+========================================== */
+
+.letter-intro {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    transition:
+        opacity 1s ease,
+        transform 1s ease;
+
+}
+
+
+.letter-intro.hide {
+
+    opacity: 0;
+
+    transform:
+        scale(1.08);
+
+    pointer-events: none;
+
+}
+
+
+.letter-kicker {
+
+    font-size: 10px;
+
+    letter-spacing: 7px;
+
+    opacity: .45;
+
+    margin-bottom: 20px;
+
+}
+
+
+.letter-intro h2 {
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size:
+        clamp(38px, 6vw, 65px);
+
+    font-weight: normal;
+
+    line-height: 1.15;
+
+    margin-bottom: 40px;
+
+}
+
+
+/* ==========================================
+   ✉️ SOBRE
+========================================== */
+
+.envelope {
+
+    position: relative;
+
+    width: 270px;
+
+    height: 180px;
+
+    cursor: pointer;
+
+    filter:
+        drop-shadow(
+            0 25px 35px
+            rgba(0,0,0,.5)
+        );
+
+}
+
+
+.envelope-back {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            135deg,
+            #d9a9ae,
+            #9d5c6d
+        );
+
+    border-radius: 4px;
+
+}
+
+
+.envelope-back::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            145deg,
+            transparent 49%,
+            rgba(70,25,40,.18) 50%,
+            transparent 51%
+        );
+
+}
+
+
+.envelope-paper {
+
+    position: absolute;
+
+    left: 50%;
+
+    top: 50%;
+
+    width: 90px;
+
+    height: 110px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #f5e9e5;
+
+    color: #a35b70;
+
+    font-size: 25px;
+
+    transform:
+        translate(-50%, -40%);
+
+    transition:
+        transform 1s
+        cubic-bezier(.2,.9,.2,1);
+
+}
+
+
+.envelope-flap {
+
+    position: absolute;
+
+    left: 0;
+
+    top: 0;
+
+    width: 0;
+
+    height: 0;
+
+    border-left:
+        135px solid transparent;
+
+    border-right:
+        135px solid transparent;
+
+    border-top:
+        105px solid #e2b7b9;
+
+    transform-origin: top;
+
+    transition:
+        transform 1s
+        cubic-bezier(.2,.8,.2,1);
+
+    z-index: 5;
+
+}
+
+
+.envelope.opened
+.envelope-flap {
+
+    transform:
+        rotateX(180deg);
+
+}
+
+
+.envelope.opened
+.envelope-paper {
+
+    transform:
+        translate(-50%, -100%)
+        scale(1.15);
+
+}
+
+
+/* ==========================================
+   BOTÓN ABRIR
+========================================== */
+
+.open-letter {
+
+    margin-top: 40px;
+
+    padding:
+        13px 35px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.25);
+
+    border-radius: 30px;
+
+    background:
+        rgba(255,255,255,.03);
+
+    color: white;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 10px;
+
+    letter-spacing: 4px;
+
+    cursor: pointer;
+
+    transition:
+        transform .4s ease,
+        opacity .5s ease;
+
+}
+
+
+.open-letter:hover {
+
+    transform:
+        scale(1.08);
+
+}
+
+
+.open-letter.pressed {
+
+    opacity: 0;
+
+}
+
+
+/* ==========================================
+   📜 LECTURA
+========================================== */
+
+.letter-reading {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 25px;
+
+    opacity: 0;
+
+    transform:
+        translateY(40px)
+        scale(.96);
+
+    pointer-events: none;
+
+    transition:
+        opacity 1.5s ease,
+        transform 1.5s ease;
+
+}
+
+
+.letter-reading.show {
+
+    opacity: 1;
+
+    transform:
+        translateY(0)
+        scale(1);
+
+    pointer-events: auto;
+
+}
+
+
+/* ==========================================
+   📜 PAPEL
+========================================== */
+
+.paper {
+
+    position: relative;
+
+    width:
+        min(700px, 90vw);
+
+    max-height: 84vh;
+
+    overflow-y: auto;
+
+    padding:
+        55px
+        clamp(30px, 7vw, 75px);
+
+    background:
+        linear-gradient(
+            135deg,
+            #fffaf7,
+            #f0e4dd
+        );
+
+    color: #432c31;
+
+    box-shadow:
+        0 30px 80px
+        rgba(0,0,0,.55);
+
+    transform:
+        rotate(-.4deg);
+
+}
+
+
+.paper::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 12px;
+
+    border:
+        1px solid
+        rgba(120,70,80,.18);
+
+    pointer-events: none;
+
+}
+
+
+.paper-top {
+
+    text-align: center;
+
+    color: #a45a6d;
+
+    font-size: 20px;
+
+    margin-bottom: 25px;
+
+}
+
+
+.paper h2 {
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 32px;
+
+    font-weight: normal;
+
+    margin-bottom: 30px;
+
+}
+
+
+.letter-text {
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 17px;
+
+    line-height: 2;
+
+    min-height: 180px;
+
+}
+
+
+/* cursor */
+
+.letter-text::after {
+
+    content: "▌";
+
+    color: #a45a6d;
+
+    animation:
+        cursorBlink
+        .8s
+        infinite;
+
+}
+
+
+.letter-text.finished::after {
+
+    display: none;
+
+}
+
+
+@keyframes cursorBlink {
+
+    0%, 100% {
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+}
+
+
+/* ==========================================
+   ✍️ FIRMA
+========================================== */
+
+.letter-signature {
+
+    margin-top: 40px;
+
+    text-align: right;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-style: italic;
+
+    opacity: .7;
+
+}
+
+
+.letter-signature strong {
+
+    display: block;
+
+    margin-top: 8px;
+
+    font-size: 28px;
+
+    color: #9f596d;
+
+}
+
+
+/* ==========================================
+   ❤️ CORAZÓN
+========================================== */
+
+.letter-heart {
+
+    display: block;
+
+    margin:
+        35px auto
+        0;
+
+    border: none;
+
+    background: transparent;
+
+    color: #a65c70;
+
+    font-size: 38px;
+
+    cursor: pointer;
+
+    opacity: 0;
+
+    animation:
+        heartAppear
+        1s
+        ease
+        forwards;
+
+    animation-delay: 1s;
+
+    transition:
+        transform .5s ease;
+
+}
+
+
+.letter-heart:hover {
+
+    transform:
+        scale(1.2);
+
+}
+
+
+.letter-heart.heart-opened {
+
+    animation:
+        heartExplode
+        1s
+        ease
+        forwards;
+
+}
+
+
+@keyframes heartAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(15px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+@keyframes heartExplode {
+
+    0% {
+        transform: scale(1);
+    }
+
+    40% {
+        transform: scale(1.5);
+    }
+
+    70% {
+        transform: scale(.85);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+
+}
+
+
+/* ==========================================
+   🌹 FINAL
+========================================== */
+
+.letter-ending {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle,
+            #301421,
+            #050205
+        );
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition:
+        opacity 1.5s ease;
+
+}
+
+
+.letter-ending.show {
+
+    opacity: 1;
+
+    pointer-events: auto;
+
+}
+
+
+.letter-ending p {
+
+    width: min(500px, 85vw);
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size:
+        clamp(20px, 4vw, 32px);
+
+    line-height: 1.6;
+
+    font-style: italic;
+
+}
+
+
+.letter-finish {
+
+    margin-top: 35px;
+
+    border: none;
+
+    background: transparent;
+
+    color: #e5a5b8;
+
+    font-size: 45px;
+
+    cursor: pointer;
+
+    animation:
+        finalHeart
+        2s
+        infinite;
+
+}
+
+
+@keyframes finalHeart {
+
+    0%, 100% {
+
+        transform:
+            scale(1);
+
+    }
+
+    50% {
+
+        transform:
+            scale(1.18);
+
+    }
+
+}
+
+
+/* ==========================================
+   📱 MÓVIL
+========================================== */
+
+@media (max-width: 600px) {
+
+    .envelope {
+
+        width: 220px;
+
+        height: 150px;
+
+    }
+
+    .envelope-flap {
+
+        border-left-width: 110px;
+
+        border-right-width: 110px;
+
+        border-top-width: 85px;
+
+    }
+
+    .paper {
+
+        max-height: 86vh;
+
+        padding:
+            45px 28px;
+
+    }
+
+    .letter-text {
+
+        font-size: 15px;
+
+        line-height: 1.8;
+
+    }
+
+}
